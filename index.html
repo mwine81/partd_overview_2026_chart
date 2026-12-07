@@ -1,0 +1,262 @@
+<div class="chart-card-46b">
+  <div class="chart-header-46b">
+    <h3>Medicare Part D Pharmacy-Counter Spend &amp; Unit Cost Trajectory (2015–2026 Projected)</h3>
+    <p>Select a milestone to inspect how major policy and market shifts align with Part D spend and $/claim</p>
+  </div>
+
+  <div class="milestone-bar-46b" role="group" aria-label="Part D policy and market milestones">
+    <button type="button" class="ms-btn-46b active" data-ms="all">All Years (2015–2026)</button>
+    <button type="button" class="ms-btn-46b" data-ms="2023">2023: Vaccines &amp; Insulin Cuts Begin</button>
+    <button type="button" class="ms-btn-46b" data-ms="2024">2024: DIR POS Reform, Insulin &amp; LIS</button>
+    <button type="button" class="ms-btn-46b" data-ms="2025">2025: $2K OOP Cap &amp; GLP-1 Surge</button>
+    <button type="button" class="ms-btn-46b" data-ms="2026">2026: Wave 1 IRA &amp; $2.1K Cap</button>
+  </div>
+
+  <div id="histCallout46b" class="ms-callout-46b">
+    <strong>2015–2026 Overview:</strong> Total pharmacy-counter spend rose from <strong>$133.79B</strong> (2015) to <strong>$275.68B</strong> (2023), grew <strong>+4.65%</strong> to <strong>$288.50B</strong> in 2024, jumped <strong>+21.56%</strong> to <strong>$350.71B</strong> in 2025, and pulled back <strong>-5.65%</strong> to <strong>$330.90B</strong> in 2026.
+  </div>
+
+  <div class="chart-canvas-wrap-46b">
+    <canvas id="partdHistOverviewChart46b"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  (function () {
+    const ctx = document.getElementById('partdHistOverviewChart46b');
+    if (!ctx || typeof Chart === 'undefined') return;
+
+    const years = ['2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026'];
+    const totalSpendB = [133.79, 141.20, 149.78, 165.82, 182.58, 194.05, 213.46, 239.69, 275.68, 288.50, 350.71, 330.90];
+    const brandSpendB = [101.64, 108.76, 115.85, 128.42, 143.29, 156.76, 172.60, 195.44, 228.11, 243.87, 302.66, 281.93];
+    const weightedSpc = [96.05, 101.03, 107.38, 113.91, 122.28, 133.42, 143.91, 155.73, 170.53, 168.55, 197.26, 185.13];
+
+    const notes = {
+      all: '<strong>2015–2026 Overview:</strong> Total pharmacy-counter spend rose from <strong>$133.79B</strong> (2015) to <strong>$275.68B</strong> (2023), grew <strong>+4.65%</strong> to <strong>$288.50B</strong> in 2024, jumped <strong>+21.56%</strong> to <strong>$350.71B</strong> in 2025, and pulled back <strong>-5.65%</strong> to <strong>$330.90B</strong> in 2026.',
+      '2023': '<strong>2023 (Adult Vaccine $0 Cost-Sharing &amp; Insulin Cuts Begin):</strong> Total spend hit <strong>$275.68B</strong> (+15.02% YoY) and weighted spend per claim reached <strong>$170.53</strong> as $0 cost-sharing on recommended adult Part D vaccines (including RSV and shingles) and insulin price cuts began rolling out.',
+      '2024': '<strong>2024 (DIR POS Reform, Insulin Cuts &amp; LIS Expansion):</strong> Spend growth cooled to <strong>+4.65%</strong> (<strong>$288.50B</strong>) and weighted $/claim dipped to <strong>$168.55</strong> as DIR-inflated point-of-sale pricing unwound, insulin list price cuts took hold, and full Low-Income Subsidy eligibility expanded.',
+      '2025': '<strong>2025 ($2,000 OOP Cap / Benefit Redesign &amp; GLP-1 Surge):</strong> Total spend jumped <strong>+21.56%</strong> (<strong>+$62.21B</strong> to <strong>$350.71B</strong>) and weighted $/claim climbed to <strong>$197.26</strong> amid surging GLP-1 demand, the $2,000 out-of-pocket cap, and plan/formulary shifts.',
+      '2026': '<strong>2026 (Wave 1 IRA Caps &amp; $2,100 OOP Cap):</strong> Total pharmacy-counter spend eased <strong>-5.65%</strong> (<strong>-$19.81B</strong> to <strong>$330.90B</strong>) and weighted $/claim moved to <strong>$185.13</strong> as first-wave IRA negotiated prices applied upfront.'
+    };
+
+    const highlightSet = new Set(['2023', '2024', '2025', '2026']);
+
+    const chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: years,
+        datasets: [
+          {
+            label: 'Total Part D Spend ($B)',
+            data: totalSpendB,
+            borderColor: '#0284c7',
+            backgroundColor: '#0284c7',
+            borderWidth: 2.6,
+            tension: 0.2,
+            pointRadius: years.map((y) => (highlightSet.has(y) ? 6 : 3.5)),
+            yAxisID: 'ySpend'
+          },
+          {
+            label: 'Brand (1 Mfr) Spend ($B)',
+            data: brandSpendB,
+            borderColor: '#0d9488',
+            backgroundColor: '#0d9488',
+            borderWidth: 2.0,
+            borderDash: [5, 4],
+            tension: 0.2,
+            pointRadius: 3,
+            yAxisID: 'ySpend'
+          },
+          {
+            label: 'Weighted Spend / Claim ($)',
+            data: weightedSpc,
+            borderColor: '#0f172a',
+            backgroundColor: '#0f172a',
+            borderWidth: 2.0,
+            tension: 0.2,
+            pointRadius: years.map((y) => (highlightSet.has(y) ? 6 : 3)),
+            yAxisID: 'ySpc'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: {
+          mode: 'index',
+          intersect: false
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: {
+              font: {
+                family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                size: 11,
+                weight: '600'
+              }
+            }
+          },
+          tooltip: {
+            callbacks: {
+              label: function (context) {
+                const v = Number(context.raw);
+                if (context.dataset.yAxisID === 'ySpc') {
+                  return `${context.dataset.label}: $${v.toFixed(2)}`;
+                }
+                return `${context.dataset.label}: $${v.toFixed(2)}B`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: {
+              font: {
+                family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                size: 11,
+                weight: '600'
+              }
+            }
+          },
+          ySpend: {
+            type: 'linear',
+            position: 'left',
+            min: 80,
+            max: 380,
+            title: {
+              display: true,
+              text: 'Pharmacy-Counter Spend ($ Billions)',
+              font: {
+                family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                size: 12,
+                weight: '600'
+              }
+            },
+            ticks: {
+              callback: function (value) {
+                return '$' + value + 'B';
+              }
+            },
+            grid: { color: '#f1f5f9' }
+          },
+          ySpc: {
+            type: 'linear',
+            position: 'right',
+            min: 60,
+            max: 240,
+            title: {
+              display: true,
+              text: 'Weighted Spend / Claim ($)',
+              font: {
+                family: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+                size: 12,
+                weight: '600'
+              }
+            },
+            ticks: {
+              callback: function (value) {
+                return '$' + value;
+              }
+            },
+            grid: { drawOnChartArea: false }
+          }
+        }
+      }
+    });
+
+    const buttons = document.querySelectorAll('.ms-btn-46b');
+    const callout = document.getElementById('histCallout46b');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.getAttribute('data-ms');
+        if (callout && notes[target]) {
+          callout.innerHTML = notes[target];
+        }
+        const getRad = (y, def) => {
+          if (target === 'all') return highlightSet.has(y) ? 6 : def;
+          return y === target ? 9.5 : def;
+        };
+        chart.data.datasets[0].pointRadius = years.map((y) => getRad(y, 3.5));
+        chart.data.datasets[2].pointRadius = years.map((y) => getRad(y, 3));
+        chart.update();
+      });
+    });
+  })();
+</script>
+
+<style>
+  .chart-card-46b {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 2rem 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  .chart-header-46b h3 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+  }
+
+  .chart-header-46b p {
+    margin: 0 0 12px 0;
+    font-size: 0.85rem;
+    color: #64748b;
+  }
+
+  .milestone-bar-46b {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .ms-btn-46b {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .ms-btn-46b:hover {
+    background-color: #f1f5f9;
+    border-color: #94a3b8;
+  }
+
+  .ms-btn-46b.active {
+    background-color: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }
+
+  .ms-callout-46b {
+    background-color: #f8fafc;
+    border-left: 4px solid #0284c7;
+    border-radius: 4px;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+    font-size: 0.85rem;
+    color: #0f172a;
+    line-height: 1.45;
+  }
+
+  .chart-canvas-wrap-46b {
+    position: relative;
+    height: 410px;
+    width: 100%;
+  }
+</style>
