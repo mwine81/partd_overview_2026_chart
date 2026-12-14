@@ -3,37 +3,24 @@
     <div>
       <h3 style="margin: 0 0 4px 0; font-size: 18px; color: #0f172a;">Interactive Gross-to-Net Bridge: 18 Part D IRA Lines</h3>
       <p style="margin: 0; font-size: 13px; color: #475569;">
-        Raw counter spend drops from <strong>$68.74B</strong> (2025) to <strong>$24.35B</strong> (2026* annualized) = <strong>-$44.39B</strong>. Adjust rebate/DIR assumptions to see implied net change.
+        Raw counter spend drops from <strong>$68.74B</strong> (2025) to <strong>$24.35B</strong> (2026* annualized) = <strong>-$44.39B</strong>. Adjust the 2025 rebate/DIR rate (with 2026* post-MFP concession at <strong>0%</strong>).
       </p>
     </div>
     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-      <button type="button" class="ira-preset" data-r25="0" data-r26="0" style="padding: 5px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #0f172a; cursor: pointer;">Raw Counter (0% / 0%)</button>
-      <button type="button" class="ira-preset" data-r25="45" data-r26="0" style="padding: 5px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #0f172a; cursor: pointer;">Mid Rebate (45% / 0%)</button>
-      <button type="button" class="ira-preset" data-r25="55.8" data-r26="0" style="padding: 5px 10px; font-size: 12px; border: 1px solid #0f766e; border-radius: 6px; background: #f0fdfa; color: #0f766e; font-weight: 600; cursor: pointer;">Hit -$6.00B (55.8% / 0%)</button>
+      <button type="button" class="ira-preset" data-r25="0" style="padding: 5px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #0f172a; cursor: pointer;">Raw Counter (0%)</button>
+      <button type="button" class="ira-preset" data-r25="45" style="padding: 5px 10px; font-size: 12px; border: 1px solid #cbd5e1; border-radius: 6px; background: #f8fafc; color: #0f172a; cursor: pointer;">Mid Rebate (45%)</button>
+      <button type="button" class="ira-preset" data-r25="55.8" style="padding: 5px 10px; font-size: 12px; border: 1px solid #0f766e; border-radius: 6px; background: #f0fdfa; color: #0f766e; font-weight: 600; cursor: pointer;">Hit -$6.00B (55.8%)</button>
     </div>
   </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; padding: 14px; background: #f8fafc; border-radius: 8px; margin-bottom: 16px;">
-    <div>
-      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
-        <label for="r25-slider" style="font-weight: 600; color: #1e293b;">2025 Rebate / DIR Rate</label>
-        <span id="r25-label" style="font-weight: 700; color: #1d4ed8;">55.8%</span>
-      </div>
-      <input id="r25-slider" type="range" min="0" max="70" step="0.1" value="55.8" style="width: 100%; accent-color: #1d4ed8; cursor: pointer;" />
-      <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">
-        Required for -$6.00B net at current 2026* rate: <strong id="req-r25-label" style="color: #0f172a;">55.8%</strong>
-      </div>
+  <div style="padding: 14px; background: #f8fafc; border-radius: 8px; margin-bottom: 16px;">
+    <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
+      <label for="r25-slider" style="font-weight: 600; color: #1e293b;">2025 Rebate / DIR Rate (2026* Post-MFP Concession = 0.0%)</label>
+      <span id="r25-label" style="font-weight: 700; color: #1d4ed8;">55.8%</span>
     </div>
-
-    <div>
-      <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px;">
-        <label for="r26-slider" style="font-weight: 600; color: #1e293b;">2026* Post-MFP Concession</label>
-        <span id="r26-label" style="font-weight: 700; color: #0f766e;">0.0%</span>
-      </div>
-      <input id="r26-slider" type="range" min="0" max="25" step="0.5" value="0" style="width: 100%; accent-color: #0f766e; cursor: pointer;" />
-      <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">
-        0% assumes MFP prices already capture the negotiated discount at the counter
-      </div>
+    <input id="r25-slider" type="range" min="0" max="70" step="0.1" value="55.8" style="width: 100%; accent-color: #1d4ed8; cursor: pointer;" />
+    <div style="font-size: 11.5px; color: #64748b; margin-top: 4px;">
+      Required 2025 rebate/DIR rate to reach -$6.00B net change at 0% 2026* concession: <strong style="color: #0f172a;">55.8%</strong>
     </div>
   </div>
 
@@ -75,7 +62,7 @@
   </div>
 
   <p style="margin: 12px 0 0 0; font-size: 11.5px; color: #64748b;">
-    Illustrative sensitivity on 18 Part D IRA lines ($68.74B in 2025 vs. $24.35B annualized 2026). Actual drug-specific rebates and DIR concessions are not publicly disclosed at the counter.
+    Illustrative sensitivity on 18 Part D IRA lines ($68.74B in 2025 vs. $24.35B annualized 2026, assuming 0% post-MFP concession in 2026*). Actual drug-specific rebates and DIR concessions are not publicly disclosed at the counter.
   </p>
 
   <script>
@@ -85,10 +72,7 @@
       const RAW_DELTA = G26 - G25;
 
       const r25Slider = document.getElementById("r25-slider");
-      const r26Slider = document.getElementById("r26-slider");
       const r25Label = document.getElementById("r25-label");
-      const r26Label = document.getElementById("r26-label");
-      const reqR25Label = document.getElementById("req-r25-label");
       const netPairVal = document.getElementById("net-pair-val");
       const netDeltaVal = document.getElementById("net-delta-val");
       const unwindPctVal = document.getElementById("unwind-pct-val");
@@ -102,20 +86,14 @@
 
       function update() {
         const r25 = parseFloat(r25Slider.value) / 100;
-        const r26 = parseFloat(r26Slider.value) / 100;
-
         const net25 = G25 * (1 - r25);
-        const net26 = G26 * (1 - r26);
+        const net26 = G26;
         const netDelta = net26 - net25;
 
-        const reqR25 = (1 - (G26 * (1 - r26) + 6.0) / G25) * 100;
         const unwindShare = Math.max(0, Math.min(100, ((Math.abs(RAW_DELTA) - Math.abs(netDelta)) / Math.abs(RAW_DELTA)) * 100));
         const barWidthPct = Math.max(2, Math.min(100, (Math.abs(netDelta) / Math.abs(RAW_DELTA)) * 100));
 
         r25Label.textContent = (r25 * 100).toFixed(1) + "%";
-        r26Label.textContent = (r26 * 100).toFixed(1) + "%";
-        reqR25Label.textContent = reqR25.toFixed(1) + "%";
-
         netPairVal.textContent = "$" + net25.toFixed(2) + "B → $" + net26.toFixed(2) + "B";
         netDeltaVal.textContent = fmtSignedB(netDelta);
         unwindPctVal.textContent = unwindShare.toFixed(1) + "%";
@@ -125,12 +103,10 @@
       }
 
       r25Slider.addEventListener("input", update);
-      r26Slider.addEventListener("input", update);
 
       document.querySelectorAll("#ira-rebate-simulator .ira-preset").forEach((btn) => {
         btn.addEventListener("click", () => {
           r25Slider.value = btn.getAttribute("data-r25");
-          r26Slider.value = btn.getAttribute("data-r26");
           update();
         });
       });
